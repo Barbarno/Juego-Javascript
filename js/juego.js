@@ -1,15 +1,25 @@
 const NIVELES = [
-  { vidas: 3, balas: 4, acierto: 0.55 },
-  { vidas: 4, balas: 5, acierto: 0.7 },
-  { vidas: 5, balas: 6, acierto: 0.85 },
+  { balas: 4, acierto: 0.55 },
+  { balas: 5, acierto: 0.7 },
+  { balas: 6, acierto: 0.85 },
+];
+
+const INICIO = 100;
+// Con cada vaso que se bebe, el aguante máximo sube: mucho el de Don NaN, muy poco el tuyo.
+const AGUANTE = { nan: { sube: 8, tope: 180 }, jugador: { sube: 2, tope: 120 } };
+// "quita" si el vaso está cargado (truthy); "cura" si era agua (falsy).
+const BEBIDAS = [
+  { icono: '🍓', nombre: 'Batido suave', color: '#ff7aa8', quita: 20, cura: 10 },
+  { icono: '🫧', nombre: 'Soda chispeante', color: '#4fd6ff', quita: 30, cura: 15 },
+  { icono: '🌶️', nombre: 'Néctar picante', color: '#ff9b3d', quita: 45, cura: 20 },
 ];
 
 const OBJETOS = {
   log: { icono: '🔍', nombre: 'console.log()', ayuda: 'Revela qué hay en el vaso' },
   shift: { icono: '🗑️', nombre: 'shift()', ayuda: 'Tira el vaso sin beberlo' },
-  potencia: { icono: '🌶️', nombre: 'daño *= 2', ayuda: 'El próximo vaso quita 2' },
+  potencia: { icono: '⚡', nombre: 'daño *= 2', ayuda: 'El próximo vaso quita el doble' },
   break: { icono: '⛓️', nombre: 'break', ayuda: 'Don NaN pierde su turno' },
-  cura: { icono: '💖', nombre: 'vida++', ayuda: 'Recuperas 1 vida' },
+  cura: { icono: '☕', nombre: 'sobriedad += 25', ayuda: 'Te tomas un café' },
 };
 
 // --- Don NaN, sonido y voz ---
@@ -68,11 +78,12 @@ function empezar(nivel) {
   const cfg = NIVELES[nivel];
   partida = {
     nivel, cfg,
-    vidas: { jugador: cfg.vidas, nan: cfg.vidas },
+    sobriedad: { jugador: INICIO, nan: INICIO },
+    maximo: { jugador: INICIO, nan: INICIO },
     turno: 'jugador',
     mazo: [], cargador: [], objetos: [],
     dano: 1, saltarNan: false,
-    aciertos: 0, decisiones: 0, fallos: new Set(),
+    aciertos: 0, decisiones: 0, fallos: new Map(),
   };
   mostrar('juego');
   document.body.classList.remove('dano');
@@ -88,30 +99,56 @@ function recargar() {
     if (p.mazo.length < p.cfg.balas) p.mazo = barajar(PREGUNTAS[p.nivel]);
     balas = p.mazo.splice(0, p.cfg.balas);
   } while (balas.every(x => x.real) || balas.every(x => !x.real));
-  p.cargador = balas;
+  p.cargador = balas.map(x => ({ ...x, bebida: BEBIDAS[Math.floor(Math.random() * BEBIDAS.length)] }));
   const nuevos = barajar(Object.keys(OBJETOS)).slice(0, 2);
   p.objetos = [...p.objetos, ...nuevos].slice(-4);
   p.reales = balas.filter(x => x.real).length;
   p.fogueos = balas.length - p.reales;
 }
 
-function pintarVidas() {
+const estado = valor =>
+  valor > 66 ? '😎 Lúcido' : valor > 33 ? '🥴 Mareadillo' : valor > 0 ? '😵 Tambaleante' : '💤 Fuera de combate';
+
+function sumar(quien, puntos) {
   const p = partida;
-  const corazones = n => '♥'.repeat(n) + '♡'.repeat(p.cfg.vidas - n);
-  $('vidaJugador').textContent = corazones(p.vidas.jugador);
-  $('vidaNan').textContent = corazones(p.vidas.nan);
+  p.sobriedad[quien] = Math.max(0, Math.min(p.maximo[quien], p.sobriedad[quien] + puntos));
+}
+
+function subirAguante() {
+  const p = partida;
+  for (const [quien, { sube, tope }] of Object.entries(AGUANTE)) {
+    const extra = Math.min(sube, tope - p.maximo[quien]);
+    p.maximo[quien] += extra;
+    sumar(quien, extra);
+  }
+}
+
+function pintarSobriedad() {
+  const p = partida;
+  for (const [quien, id] of [['jugador', 'Jugador'], ['nan', 'Nan']]) {
+    const valor = p.sobriedad[quien];
+    const medidor = $('medidor' + id);
+    medidor.max = p.maximo[quien];
+    medidor.value = valor;
+    $('texto' + id).textContent = `${valor}/${p.maximo[quien]} · ${estado(valor)}`;
+  }
+  document.querySelector('.escena').classList.toggle('mareado', p.sobriedad.jugador <= 33);
 }
 
 function pintar() {
   const p = partida;
-  $('vasos').replaceChildren(...p.cargador.map((_, i) => {
+  $('vasos').replaceChildren(...p.cargador.map(({ bebida }, i) => {
     const vaso = document.createElement('span');
     vaso.className = i ? 'vaso' : 'vaso actual';
+    vaso.style.setProperty('--liquido', bebida.color);
+    vaso.title = bebida.nombre;
     return vaso;
   }));
-  pintarVidas();
+  const { icono, nombre, quita, cura } = p.cargador[0].bebida;
+  $('bebida').innerHTML = `${icono} <b>${nombre}</b> · cargado <b class="real">−${quita * p.dano}</b> · agua <b class="fogueo">+${cura}</b>`;
+  pintarSobriedad();
   // El recuento es el de la recarga: llevar la cuenta es parte del juego.
-  $('recuento').textContent = `Ronda: ${p.reales} cargados · ${p.fogueos} de agua`;
+  $('recuento').textContent = `Ronda: cargados ${p.reales} · agua ${p.fogueos}`;
 
   $('objetos').replaceChildren(...p.objetos.map((clave, i) => {
     const boton = document.createElement('button');
@@ -149,7 +186,7 @@ function usar(indice) {
   if (clave === 'log') aviso = `console.log → ${bala.real ? 'truthy (CARGADO)' : 'falsy (agua)'}.`;
   if (clave === 'potencia') p.dano = 2;
   if (clave === 'break') p.saltarNan = true;
-  if (clave === 'cura') p.vidas.jugador = Math.min(p.cfg.vidas, p.vidas.jugador + 1);
+  if (clave === 'cura') sumar('jugador', 25);
   if (clave === 'shift') {
     p.cargador.shift();
     if (!p.cargador.length) recargar();
@@ -177,26 +214,27 @@ function disparar(objetivo) {
     p.decisiones++;
     // Acertar es disparar al rival con una real, o a ti con un fogueo.
     if ((objetivo === rival) === bala.real) p.aciertos++;
-    else p.fallos.add(bala);
+    else p.fallos.set(bala.codigo, bala);
   }
 
-  const dano = bala.real ? p.dano : 0;
+  const puntos = bala.real ? -bala.bebida.quita * p.dano : bala.bebida.cura;
   p.dano = 1;
-  p.vidas[objetivo] = Math.max(0, p.vidas[objetivo] - dano);
+  subirAguante();
+  sumar(objetivo, puntos);
 
   const aQuien = objetivo === quien
     ? (quien === 'jugador' ? 'te lo bebes' : 'se lo bebe')
     : (quien === 'jugador' ? 'se lo sirves a Don NaN' : 'te lo sirve');
   const sujeto = quien === 'jugador' ? 'Tú' : 'Don NaN';
-  decir(`${sujeto}: ${aQuien}... ${bala.real ? '💥 ¡CARGADO!' : '💧 Era agua.'}`);
+  decir(`${sujeto}: ${aQuien}... ${bala.real ? `💥 ¡CARGADO! ${puntos}` : `💧 Era agua. +${puntos}`}`);
   const vaso = document.querySelector('.vaso.actual');
   vaso.classList.add(objetivo === 'nan' ? 'a-nan' : 'a-mi');
   document.body.classList.remove('dano');
-  if (dano && objetivo === 'nan') {
+  if (bala.real && objetivo === 'nan') {
     reanimar($('anfitrion'), 'golpe');
-    cara(p.vidas.nan ? 'dolor' : 'ko');
+    cara(p.sobriedad.nan ? 'dolor' : 'ko');
     sonar([300, 200, 120], 'sawtooth');
-  } else if (dano) {
+  } else if (bala.real) {
     reanimar(document.body, 'dano');
     cara('feliz');
     sonar([160, 110, 80], 'sawtooth');
@@ -220,23 +258,23 @@ function disparar(objetivo) {
   $('seguir').hidden = false;
   $('objetos').querySelectorAll('button').forEach(o => { o.disabled = true; });
   $('seguir').onclick = () => {
-    if (!p.vidas.jugador || !p.vidas.nan) return terminar();
+    if (!p.sobriedad.jugador || !p.sobriedad.nan) return terminar();
     if (!p.cargador.length) {
       recargar();
       aviso = `¡Otra ronda! ${aviso}`;
     }
     nuevoTurno(aviso);
   };
-  pintarVidas();
+  pintarSobriedad();
 }
 
 function terminar() {
   const p = partida;
-  const gana = p.vidas.jugador > 0;
+  const gana = p.sobriedad.jugador > 0;
   $('titulo').textContent = gana ? '¡HAS GANADO!' : 'undefined...';
   $('resumen').textContent = `Buenas decisiones: ${p.aciertos} de ${p.decisiones}.` +
     (p.fallos.size ? ' Repasa estos vasos:' : ' ¡Sin fallos!');
-  $('repaso').replaceChildren(...[...p.fallos].flatMap(bala => {
+  $('repaso').replaceChildren(...[...p.fallos.values()].flatMap(bala => {
     const pre = document.createElement('pre');
     pre.textContent = bala.codigo;
     const texto = document.createElement('p');

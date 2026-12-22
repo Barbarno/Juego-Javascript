@@ -82,12 +82,14 @@
           <h3>2. ¿Agua o cargado?</h3>
           <p><b class="fogueo">Falsy = agua 💧</b> (no hace nada). Son solo estos:<br>
             <code>false</code> <code>0</code> <code>""</code> <code>null</code> <code>undefined</code> <code>NaN</code></p>
-          <p><b class="real">Truthy = cargado 💥</b> (quita vida). Es todo lo demás, también <code>"0"</code>, <code>"false"</code>, <code>[]</code> y <code>{}</code>.</p>
+          <p><b class="real">Truthy = cargado 💥</b> (te marea). Es todo lo demás, también <code>"0"</code>, <code>"false"</code>, <code>[]</code> y <code>{}</code>.</p>
           <p class="ejemplos"><code>5 &gt; 3</code> da <code>true</code> → <b class="real">cargado</b><br>
             <code>2 - 2</code> da <code>0</code> → <b class="fogueo">agua</b></p>
           <h3>3. Elige</h3>
-          <p>¿Cargado? Sírveselo a Don NaN. ¿Agua? Bébetelo y <b>repites turno</b>.<br>
-            Gana quien deje al otro sin corazones.</p>
+          <p>¿Cargado? Sírveselo a Don NaN. ¿Agua? Bébetelo, <b>recuperas sobriedad</b> y repites turno.</p>
+          <h3>4. Sobriedad</h3>
+          <p>Cada bebida quita o devuelve más o menos puntos. Con cada vaso Don NaN gana <b>mucho aguante</b> y tú muy poco.<br>
+            Gana quien mantenga la cabeza fría: ¡que el otro llegue a 0!</p>
           <button class="neon azul" data-ver="menuPrincipal">← Volver</button>
         </div>
       </div>
@@ -97,9 +99,9 @@
   <section id="juego" class="pantalla" hidden>
     <button id="salir" class="neon azul">← Menú</button>
     <header>
-      <div class="ficha"><b>TÚ</b><div id="vidaJugador" class="vidas"></div></div>
+      <div class="ficha"><b>TÚ</b><meter id="medidorJugador" min="0" low="34" high="67" optimum="100" aria-label="Tu sobriedad"></meter><small id="textoJugador"></small></div>
       <div id="recuento"></div>
-      <div class="ficha"><b>Don NaN</b><div id="vidaNan" class="vidas"></div></div>
+      <div class="ficha"><b>Don NaN</b><meter id="medidorNan" min="0" low="34" high="67" optimum="100" aria-label="Sobriedad de Don NaN"></meter><small id="textoNan"></small></div>
     </header>
 
     <div class="escena">
@@ -110,6 +112,7 @@
 
     <div class="barra">
       <div id="vasos"></div>
+      <p id="bebida"></p>
       <div id="comanda"><small>COMANDA DEL VASO</small><pre><code id="codigo"></code></pre></div>
       <p id="explicacion" hidden></p>
       <div class="lista fila" id="acciones">
