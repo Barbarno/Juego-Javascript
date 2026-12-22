@@ -2,8 +2,8 @@
 
 Juego educativo para aprender JavaScript: un duelo por turnos contra Nula, la diosa del `undefined`.
 
-Cada bala es un fragmento de código. Si su resultado es *truthy* la bala es real; si es *falsy*, es de fogueo.
-Lee el código y decide si disparar a Nula o a ti (un fogueo contra ti te da otro turno).
+Cada vaso lleva un fragmento de código. Si su resultado es *truthy* está cargado; si es *falsy*, es agua.
+Lee el código y decide si servírselo a Nula o bebértelo (beber agua te da otro turno).
 
 ## Jugar
 

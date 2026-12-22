@@ -4,60 +4,127 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ruleta Booleana</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <section id="menu" class="pantalla">
-      <h1>Ruleta <span>Booleana</span></h1>
-      <p>Un duelo contra <b>Nula</b>, la diosa del <code>undefined</code>. Cada bala del cañón es un trozo de JavaScript:</p>
-      <ul>
-        <li>Si el resultado es <b class="real">truthy</b>, la bala es <b class="real">real</b> y hace daño.</li>
-        <li>Si es <b class="fogueo">falsy</b>, es de <b class="fogueo">fogueo</b>.</li>
-        <li>Dispárate un fogueo y <b>repites turno</b>. Lee bien el código antes de apretar.</li>
-      </ul>
-      <div class="botones">
-        <button data-nivel="0">Nivel 1 · Básico</button>
-        <button data-nivel="1">Nivel 2 · Intermedio</button>
-        <button data-nivel="2">Nivel 3 · Avanzado</button>
+  <!-- Nula se define una vez y se clona en el menú, el juego y el final -->
+  <template id="nulaArte">
+    <svg class="nula" viewBox="0 0 300 340" role="img" aria-label="Nula, la diosa camarera">
+      <!-- pelo trasero -->
+      <path d="M150 34C62 34 48 118 54 190C58 246 36 282 24 300C62 306 92 290 104 262L196 262C208 290 238 306 276 300C264 282 242 246 246 190C252 118 238 34 150 34Z" fill="#5b2a9d"/>
+      <!-- cola de demonio -->
+      <path d="M222 300q62 2 46-58" fill="none" stroke="#2a1246" stroke-width="7" stroke-linecap="round"/>
+      <path d="M268 222l-15 22 15 5 15-5Z" fill="#2a1246"/>
+      <!-- cuerpo -->
+      <path d="M62 340Q66 244 122 230L178 230Q234 244 238 340Z" fill="#fff4f8"/>
+      <path d="M88 340Q90 262 126 240L150 292L174 240Q210 262 212 340Z" fill="#241038"/>
+      <path d="M150 248l-30-14v30ZM150 248l30-14v30Z" fill="#ff3d94"/>
+      <circle cx="150" cy="248" r="8" fill="#ff8ac1"/>
+      <circle cx="150" cy="305" r="4" fill="#ffd166"/><circle cx="150" cy="324" r="4" fill="#ffd166"/>
+      <rect x="135" y="200" width="30" height="36" fill="#f3c4b4"/>
+      <!-- cuernos -->
+      <path d="M96 78Q58 62 62 22Q84 52 118 58Z" fill="#ff3d94"/>
+      <path d="M204 78Q242 62 238 22Q216 52 182 58Z" fill="#ff3d94"/>
+      <!-- cara -->
+      <path d="M84 122C84 60 216 60 216 122C216 180 178 218 150 218C122 218 84 180 84 122Z" fill="#ffe1d6"/>
+      <ellipse cx="107" cy="171" rx="15" ry="7" fill="#ff7aa8" opacity=".55"/>
+      <ellipse cx="193" cy="171" rx="15" ry="7" fill="#ff7aa8" opacity=".55"/>
+      <g class="cara c-normal">
+        <ellipse cx="119" cy="146" rx="15" ry="19" fill="#fff"/><ellipse cx="181" cy="146" rx="15" ry="19" fill="#fff"/>
+        <ellipse cx="120" cy="149" rx="11" ry="15" fill="#ff2f86"/><ellipse cx="180" cy="149" rx="11" ry="15" fill="#ff2f86"/>
+        <ellipse cx="120" cy="151" rx="5" ry="9" fill="#2a0a33"/><ellipse cx="180" cy="151" rx="5" ry="9" fill="#2a0a33"/>
+        <circle cx="125" cy="141" r="5" fill="#fff"/><circle cx="185" cy="141" r="5" fill="#fff"/>
+        <path d="M101 133q17-15 36-2M199 133q-17-15-36-2" fill="none" stroke="#2a0a33" stroke-width="5" stroke-linecap="round"/>
+        <path d="M134 188q16 14 32 0" fill="none" stroke="#7a1f48" stroke-width="4" stroke-linecap="round"/>
+        <path d="M157 193l4 9 4-11Z" fill="#fff"/>
+      </g>
+      <g class="cara c-feliz">
+        <path d="M104 150q15-20 31 0M165 150q15-20 31 0" fill="none" stroke="#2a0a33" stroke-width="6" stroke-linecap="round"/>
+        <path d="M128 182q22 36 44 0Z" fill="#7a1f48"/><path d="M135 182l5 10 5-10Z" fill="#fff"/>
+      </g>
+      <g class="cara c-dolor">
+        <path d="M105 136l27 12-27 12M195 136l-27 12 27 12" fill="none" stroke="#2a0a33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M130 195q10-14 20 0t20 0" fill="none" stroke="#7a1f48" stroke-width="5" stroke-linecap="round"/>
+        <path d="M206 112q12 20 0 24q-12-4 0-24Z" fill="#7fe7ff"/>
+      </g>
+      <g class="cara c-ko">
+        <path d="M108 137l22 22M130 137l-22 22M170 137l22 22M192 137l-22 22" stroke="#2a0a33" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="150" cy="193" rx="13" ry="10" fill="#7a1f48"/><path d="M152 196q4 20 12 4Z" fill="#ff7aa8"/>
+      </g>
+      <!-- flequillo -->
+      <path d="M80 148C66 76 110 44 154 46C204 46 236 82 220 150C212 118 196 104 182 92C186 108 186 114 182 122C168 100 152 88 140 74C130 104 108 114 98 120C102 108 100 106 100 104C90 116 84 130 80 148Z" fill="#8b4fe0"/>
+      <path d="M82 120Q66 190 84 234Q92 182 98 150ZM218 120Q234 190 216 234Q208 182 202 150Z" fill="#8b4fe0"/>
+      <path d="M112 66q34-18 74-4" fill="none" stroke="#c79bff" stroke-width="5" stroke-linecap="round"/>
+      <ellipse class="halo" cx="166" cy="22" rx="42" ry="10" fill="none" stroke="#ffd166" stroke-width="6" transform="rotate(8 166 22)"/>
+    </svg>
+  </template>
+
+  <button id="sonido" title="Sonido">🔊</button>
+
+  <section id="menu" class="pantalla">
+    <div class="portada">
+      <div class="retrato" data-nula></div>
+      <div>
+        <h1 class="logo">RULETA<span>BOOLEANA</span></h1>
+        <p class="lema">Un bar al final del código. Una diosa. Demasiado <code>undefined</code>.</p>
+        <nav id="menuPrincipal" class="lista">
+          <button class="neon" data-ver="menuNiveles">▶ Jugar</button>
+          <button class="neon azul" data-ver="menuAyuda">? Cómo jugar</button>
+        </nav>
+        <nav id="menuNiveles" class="lista" hidden>
+          <button class="neon" data-nivel="0">🍓 Aprendiz <small>tipos y comparaciones</small></button>
+          <button class="neon" data-nivel="1">🍇 Camarero <small>operadores, arrays, bucles</small></button>
+          <button class="neon" data-nivel="2">🔥 Demonio <small>funciones y referencias</small></button>
+          <button class="neon azul" data-ver="menuPrincipal">← Volver</button>
+        </nav>
+        <div id="menuAyuda" class="lista" hidden>
+          <ol>
+            <li>Cada vaso lleva un trozo de <b>JavaScript</b>.</li>
+            <li>Si da <b class="real">truthy</b>, está <b class="real">cargado</b>: quita vida.</li>
+            <li>Si da <b class="fogueo">falsy</b>, es <b class="fogueo">agua</b>.</li>
+            <li>Sírveselo a Nula o bébetelo. Beber agua te da <b>otro turno</b>.</li>
+          </ol>
+          <button class="neon azul" data-ver="menuPrincipal">← Volver</button>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="juego" class="pantalla" hidden>
-      <div class="marcador">
-        <div><strong>Tú</strong><div id="vidaJugador" class="vidas"></div></div>
-        <div id="recuento"></div>
-        <div class="derecha"><strong>Nula</strong><div id="vidaNula" class="vidas"></div></div>
-      </div>
+  <section id="juego" class="pantalla" hidden>
+    <header>
+      <div class="ficha"><b>TÚ</b><div id="vidaJugador" class="vidas"></div></div>
+      <div id="recuento"></div>
+      <div class="ficha"><b>NULA</b><div id="vidaNula" class="vidas"></div></div>
+    </header>
 
-      <svg id="nula" viewBox="0 0 120 110" role="img" aria-label="Nula, la diosa del undefined">
-        <ellipse cx="60" cy="12" rx="24" ry="6" fill="none" stroke="#ffd166" stroke-width="3"/>
-        <path d="M22 108 Q12 30 60 24 Q108 30 98 108 L80 95 L60 108 L40 95 Z" fill="#7b5cff"/>
-        <circle cx="60" cy="58" r="27" fill="#ffe3d3"/>
-        <path d="M31 55 Q38 27 62 30 Q86 30 89 55 Q70 50 62 38 Q52 52 31 55" fill="#7b5cff"/>
-        <g class="ojos" fill="#241a3d"><circle cx="50" cy="60" r="4"/><circle cx="71" cy="60" r="4"/></g>
-        <path class="boca" d="M50 72 Q60 79 70 72" fill="none" stroke="#241a3d" stroke-width="3" stroke-linecap="round"/>
-      </svg>
+    <div class="escena">
+      <div class="estante"></div>
+      <div id="anfitriona" data-nula></div>
+      <div id="bocadillo" aria-live="polite"></div>
+    </div>
 
-      <p id="mensaje" aria-live="polite"></p>
-      <pre><code id="codigo"></code></pre>
+    <div class="barra">
+      <div id="vasos"></div>
+      <div id="comanda"><small>COMANDA DEL VASO</small><pre><code id="codigo"></code></pre></div>
       <p id="explicacion" hidden></p>
-
-      <div class="botones" id="acciones">
-        <button id="aNula" class="peligro">Disparar a Nula</button>
-        <button id="aMi">Dispararme</button>
+      <div class="lista fila" id="acciones">
+        <button id="aNula" class="neon">🫗 Servir a Nula</button>
+        <button id="aMi" class="neon azul">🥤 Bebérmelo</button>
       </div>
-      <button id="seguir" hidden>Continuar ▶</button>
-      <div id="objetos" class="botones"></div>
-    </section>
+      <div class="lista fila"><button id="seguir" class="neon" hidden>Continuar ▶</button></div>
+      <div id="objetos"></div>
+    </div>
+  </section>
 
-    <section id="fin" class="pantalla" hidden>
-      <h2 id="titulo"></h2>
-      <p id="resumen"></p>
-      <div id="repaso"></div>
-      <div class="botones"><button id="volver">Volver al menú</button></div>
-    </section>
-  </main>
+  <section id="fin" class="pantalla" hidden>
+    <div class="retrato" data-nula></div>
+    <h2 id="titulo" class="logo"></h2>
+    <p id="resumen"></p>
+    <div id="repaso"></div>
+    <div class="lista"><button id="volver" class="neon">Volver al menú</button></div>
+  </section>
+
   <script src="js/preguntas.js"></script>
   <script src="js/juego.js"></script>
 </body>
