@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruleta Booleana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="menu" class="pantalla">
+      <h1>Ruleta <span>Booleana</span></h1>
+      <p>Un duelo contra <b>Nula</b>, la diosa del <code>undefined</code>. Cada bala del cañón es un trozo de JavaScript:</p>
+      <ul>
+        <li>Si el resultado es <b class="real">truthy</b>, la bala es <b class="real">real</b> y hace daño.</li>
+        <li>Si es <b class="fogueo">falsy</b>, es de <b class="fogueo">fogueo</b>.</li>
+        <li>Dispárate un fogueo y <b>repites turno</b>. Lee bien el código antes de apretar.</li>
+      </ul>
+      <div class="botones">
+        <button data-nivel="0">Nivel 1 · Básico</button>
+        <button data-nivel="1">Nivel 2 · Intermedio</button>
+        <button data-nivel="2">Nivel 3 · Avanzado</button>
+      </div>
+    </section>
+
+    <section id="juego" class="pantalla" hidden>
+      <div class="marcador">
+        <div><strong>Tú</strong><div id="vidaJugador" class="vidas"></div></div>
+        <div id="recuento"></div>
+        <div class="derecha"><strong>Nula</strong><div id="vidaNula" class="vidas"></div></div>
+      </div>
+
+      <svg id="nula" viewBox="0 0 120 110" role="img" aria-label="Nula, la diosa del undefined">
+        <ellipse cx="60" cy="12" rx="24" ry="6" fill="none" stroke="#ffd166" stroke-width="3"/>
+        <path d="M22 108 Q12 30 60 24 Q108 30 98 108 L80 95 L60 108 L40 95 Z" fill="#7b5cff"/>
+        <circle cx="60" cy="58" r="27" fill="#ffe3d3"/>
+        <path d="M31 55 Q38 27 62 30 Q86 30 89 55 Q70 50 62 38 Q52 52 31 55" fill="#7b5cff"/>
+        <g class="ojos" fill="#241a3d"><circle cx="50" cy="60" r="4"/><circle cx="71" cy="60" r="4"/></g>
+        <path class="boca" d="M50 72 Q60 79 70 72" fill="none" stroke="#241a3d" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+
+      <p id="mensaje" aria-live="polite"></p>
+      <pre><code id="codigo"></code></pre>
+      <p id="explicacion" hidden></p>
+
+      <div class="botones" id="acciones">
+        <button id="aNula" class="peligro">Disparar a Nula</button>
+        <button id="aMi">Dispararme</button>
+      </div>
+      <button id="seguir" hidden>Continuar ▶</button>
+      <div id="objetos" class="botones"></div>
+    </section>
+
+    <section id="fin" class="pantalla" hidden>
+      <h2 id="titulo"></h2>
+      <p id="resumen"></p>
+      <div id="repaso"></div>
+      <div class="botones"><button id="volver">Volver al menú</button></div>
+    </section>
+  </main>
+  <script src="js/preguntas.js"></script>
+  <script src="js/juego.js"></script>
+</body>
+</html>
