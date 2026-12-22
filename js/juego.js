@@ -253,7 +253,14 @@ for (const boton of document.querySelectorAll('[data-nivel]')) {
 }
 $('aNan').onclick = () => disparar('nan');
 $('aMi').onclick = () => disparar('jugador');
-$('volver').onclick = () => { document.body.classList.remove('dano'); mostrar('menu'); };
+function irAlMenu() {
+  partida = null; // cancela el turno pendiente de Don NaN
+  document.body.classList.remove('dano');
+  for (const id of ['menuPrincipal', 'menuNiveles', 'menuAyuda']) $(id).hidden = id !== 'menuPrincipal';
+  mostrar('menu');
+}
+$('volver').onclick = irAlMenu;
+$('salir').onclick = irAlMenu;
 for (const boton of document.querySelectorAll('[data-ver]')) {
   boton.onclick = () => {
     sonar([440]);

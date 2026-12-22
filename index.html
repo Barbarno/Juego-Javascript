@@ -77,12 +77,17 @@
           <button class="neon azul" data-ver="menuPrincipal">← Volver</button>
         </nav>
         <div id="menuAyuda" class="lista" hidden>
-          <ol>
-            <li>Cada vaso lleva un trozo de <b>JavaScript</b>.</li>
-            <li>Si da <b class="real">truthy</b>, está <b class="real">cargado</b>: quita vida.</li>
-            <li>Si da <b class="fogueo">falsy</b>, es <b class="fogueo">agua</b>.</li>
-            <li>Sírveselo a Don NaN o bébetelo. Beber agua te da <b>otro turno</b>.</li>
-          </ol>
+          <h3>1. Lee el código del vaso</h3>
+          <p>Piensa <b>qué valor</b> da su última línea. Luego pregúntate: ¿JavaScript lo toma como sí o como no?</p>
+          <h3>2. ¿Agua o cargado?</h3>
+          <p><b class="fogueo">Falsy = agua 💧</b> (no hace nada). Son solo estos:<br>
+            <code>false</code> <code>0</code> <code>""</code> <code>null</code> <code>undefined</code> <code>NaN</code></p>
+          <p><b class="real">Truthy = cargado 💥</b> (quita vida). Es todo lo demás, también <code>"0"</code>, <code>"false"</code>, <code>[]</code> y <code>{}</code>.</p>
+          <p class="ejemplos"><code>5 &gt; 3</code> da <code>true</code> → <b class="real">cargado</b><br>
+            <code>2 - 2</code> da <code>0</code> → <b class="fogueo">agua</b></p>
+          <h3>3. Elige</h3>
+          <p>¿Cargado? Sírveselo a Don NaN. ¿Agua? Bébetelo y <b>repites turno</b>.<br>
+            Gana quien deje al otro sin corazones.</p>
           <button class="neon azul" data-ver="menuPrincipal">← Volver</button>
         </div>
       </div>
@@ -90,6 +95,7 @@
   </section>
 
   <section id="juego" class="pantalla" hidden>
+    <button id="salir" class="neon azul">← Menú</button>
     <header>
       <div class="ficha"><b>TÚ</b><div id="vidaJugador" class="vidas"></div></div>
       <div id="recuento"></div>

@@ -27,6 +27,10 @@ button:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
 .neon small { display: block; font: 600 .8rem Nunito, system-ui, sans-serif; color: #dcb8ef; }
 .azul { border-color: #22c7e8; box-shadow: 0 0 10px #22c7e888, inset 0 0 12px #22c7e855; }
 .azul:hover:enabled { background: #0f4a63; }
+#menuAyuda h3 { margin: 4px 0 -8px; color: #ffd166; }
+#menuAyuda p { margin: 0; }
+#menuAyuda code { background: #0008; border-radius: 4px; padding: 0 5px; }
+#salir { padding: 6px 14px; font-size: .85rem; margin-bottom: 8px; }
 .real { color: #ff5c8a; } .fogueo { color: #7fe7ff; }
 #sonido { position: fixed; top: 8px; right: 8px; z-index: 2; background: #0008; border: 1px solid #fff4; border-radius: 50%; width: 36px; height: 36px; }
 
