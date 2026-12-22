@@ -1,6 +1,7 @@
 const NIVELES = [
   { balas: 4, acierto: 0.55 },
-  { balas: 5, acierto: 0.7 },
+  { balas: 5, acierto: 0.65 },
+  { balas: 5, acierto: 0.75 },
   { balas: 6, acierto: 0.85 },
 ];
 
@@ -31,7 +32,66 @@ function $nanArte() {
 }
 const cara = (expresion, donde = '#anfitrion') =>
   document.querySelector(`${donde} .nan`).setAttribute('data-cara', expresion);
-const decir = texto => { $('bocadillo').textContent = texto; };
+let escribiendo;
+function decir(texto) {
+  clearInterval(escribiendo);
+  const letras = [...texto];
+  let n = 0;
+  escribiendo = setInterval(() => {
+    $('bocadillo').textContent = letras.slice(0, n += 2).join('');
+    if (n >= letras.length) clearInterval(escribiendo);
+  }, 25);
+}
+
+// --- Efectos ---
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function efecto(clase, texto, x, y, estilo = {}) {
+  const e = document.createElement('span');
+  e.className = clase;
+  e.textContent = texto;
+  e.style.left = `${x}px`;
+  e.style.top = `${y}px`;
+  for (const [propiedad, valor] of Object.entries(estilo)) e.style.setProperty(propiedad, valor);
+  e.onanimationend = () => e.remove();
+  $('efectos').append(e);
+}
+
+function salpicar(x, y, color, cuantas = 26) {
+  if (sinMovimiento) return;
+  for (let i = 0; i < cuantas; i++) {
+    const angulo = Math.random() * Math.PI * 2, fuerza = 50 + Math.random() * 130;
+    efecto('gota', '', x, y, {
+      '--color': color,
+      '--dx': `${Math.cos(angulo) * fuerza}px`,
+      '--dy': `${Math.sin(angulo) * fuerza}px`,
+    });
+  }
+}
+
+function confeti() {
+  if (sinMovimiento) return;
+  const colores = ['#ff3d94', '#22c7e8', '#ffd166', '#5dffb0', '#a45bff'];
+  for (let i = 0; i < 90; i++) {
+    efecto('confeti', '', Math.random() * innerWidth, -20, {
+      '--color': colores[i % colores.length],
+      '--espera': `${Math.random()}s`,
+    });
+  }
+}
+
+function cartel(texto) {
+  $('cartel').textContent = texto;
+  reanimar($('cartel'), 'sale');
+}
+
+if (!sinMovimiento) {
+  for (let i = 0; i < 18; i++) {
+    const burbuja = document.createElement('span');
+    burbuja.style.cssText = `left:${Math.random() * 100}%;--t:${7 + Math.random() * 9}s;--e:-${Math.random() * 12}s;--s:${6 + Math.random() * 18}px`;
+    document.getElementById('burbujas').append(burbuja);
+  }
+}
 
 let audio, mudo = false;
 function sonar(notas, tipo = 'square') {
@@ -81,7 +141,7 @@ function empezar(nivel) {
     sobriedad: { jugador: INICIO, nan: INICIO },
     maximo: { jugador: INICIO, nan: INICIO },
     turno: 'jugador',
-    mazo: [], cargador: [], objetos: [],
+    mazo: [], cargador: [], objetos: [], ronda: 0,
     dano: 1, saltarNan: false,
     aciertos: 0, decisiones: 0, fallos: new Map(),
   };
@@ -94,6 +154,8 @@ function empezar(nivel) {
 // Saca n preguntas, garantizando al menos una real y una de fogueo.
 function recargar() {
   const p = partida;
+  cartel(`RONDA ${++p.ronda}`);
+  sonar([330, 440, 554]);
   let balas;
   do {
     if (p.mazo.length < p.cfg.balas) p.mazo = barajar(PREGUNTAS[p.nivel]);
@@ -128,8 +190,11 @@ function pintarSobriedad() {
   for (const [quien, id] of [['jugador', 'Jugador'], ['nan', 'Nan']]) {
     const valor = p.sobriedad[quien];
     const medidor = $('medidor' + id);
-    medidor.max = p.maximo[quien];
-    medidor.value = valor;
+    const ancho = `${(valor / p.maximo[quien]) * 100}%`;
+    for (const relleno of medidor.children) relleno.style.width = ancho;
+    medidor.dataset.estado = valor > 66 ? 'bien' : valor > 33 ? 'regular' : 'mal';
+    medidor.setAttribute('aria-valuenow', valor);
+    medidor.setAttribute('aria-valuemax', p.maximo[quien]);
     $('texto' + id).textContent = `${valor}/${p.maximo[quien]} · ${estado(valor)}`;
   }
   document.querySelector('.escena').classList.toggle('mareado', p.sobriedad.jugador <= 33);
@@ -217,6 +282,16 @@ function disparar(objetivo) {
     else p.fallos.set(bala.codigo, bala);
   }
 
+  $('acciones').hidden = true;
+  $('objetos').querySelectorAll('button').forEach(o => { o.disabled = true; });
+  const vaso = document.querySelector('.vaso.actual');
+  vaso.classList.add(objetivo === 'nan' ? 'a-nan' : 'a-mi');
+  sonar([220, 280, 350, 440], 'triangle');
+  setTimeout(() => { if (partida === p) impactar(quien, rival, objetivo, bala); }, 650);
+}
+
+function impactar(quien, rival, objetivo, bala) {
+  const p = partida;
   const puntos = bala.real ? -bala.bebida.quita * p.dano : bala.bebida.cura;
   p.dano = 1;
   subirAguante();
@@ -227,9 +302,11 @@ function disparar(objetivo) {
     : (quien === 'jugador' ? 'se lo sirves a Don NaN' : 'te lo sirve');
   const sujeto = quien === 'jugador' ? 'Tú' : 'Don NaN';
   decir(`${sujeto}: ${aQuien}... ${bala.real ? `💥 ¡CARGADO! ${puntos}` : `💧 Era agua. +${puntos}`}`);
-  const vaso = document.querySelector('.vaso.actual');
-  vaso.classList.add(objetivo === 'nan' ? 'a-nan' : 'a-mi');
   document.body.classList.remove('dano');
+  const caja = objetivo === 'nan' ? $('anfitrion').getBoundingClientRect() : $('comanda').getBoundingClientRect();
+  const x = caja.left + caja.width / 2, y = caja.top + caja.height / 2;
+  salpicar(x, y, bala.real ? bala.bebida.color : '#7fe7ff', bala.real ? 34 : 12);
+  efecto(bala.real ? 'numero real' : 'numero fogueo', puntos > 0 ? `+${puntos}` : `${puntos}`, x, y);
   if (bala.real && objetivo === 'nan') {
     reanimar($('anfitrion'), 'golpe');
     cara(p.sobriedad.nan ? 'dolor' : 'ko');
@@ -254,9 +331,7 @@ function disparar(objetivo) {
 
   $('explicacion').textContent = `${bala.real ? 'Truthy' : 'Falsy'}: ${bala.explicacion}`;
   $('explicacion').hidden = false;
-  $('acciones').hidden = true;
   $('seguir').hidden = false;
-  $('objetos').querySelectorAll('button').forEach(o => { o.disabled = true; });
   $('seguir').onclick = () => {
     if (!p.sobriedad.jugador || !p.sobriedad.nan) return terminar();
     if (!p.cargador.length) {
@@ -284,6 +359,7 @@ function terminar() {
   cara(gana ? 'ko' : 'feliz', '#fin');
   sonar(gana ? [523, 659, 784, 1046] : [392, 330, 262, 196]);
   mostrar('fin');
+  if (gana) confeti();
 }
 
 for (const boton of document.querySelectorAll('[data-nivel]')) {

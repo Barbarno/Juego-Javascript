@@ -58,6 +58,10 @@
     </svg>
   </template>
 
+  <div id="burbujas" aria-hidden="true"></div>
+  <div id="efectos" aria-hidden="true"></div>
+  <div id="cartel" aria-hidden="true"></div>
+
   <button id="sonido" title="Sonido">🔊</button>
 
   <section id="menu" class="pantalla">
@@ -71,9 +75,10 @@
           <button class="neon azul" data-ver="menuAyuda">? Cómo jugar</button>
         </nav>
         <nav id="menuNiveles" class="lista" hidden>
-          <button class="neon" data-nivel="0">🍓 Aprendiz <small>tipos y comparaciones</small></button>
-          <button class="neon" data-nivel="1">🍇 Camarero <small>operadores, arrays, bucles</small></button>
-          <button class="neon" data-nivel="2">🔥 Demonio <small>funciones y referencias</small></button>
+          <button class="neon" data-nivel="0">🍓 Aprendiz <small>variables y operadores · prácticas 1</small></button>
+          <button class="neon" data-nivel="1">🫧 Camarero <small>if, switch y lógicos · práctica 2</small></button>
+          <button class="neon" data-nivel="2">🌶️ Barman <small>bucles y funciones · prácticas 3 y 4</small></button>
+          <button class="neon" data-nivel="3">🔥 Leyenda <small>arrays y formularios · prácticas 5 y 6</small></button>
           <button class="neon azul" data-ver="menuPrincipal">← Volver</button>
         </nav>
         <div id="menuAyuda" class="lista" hidden>
@@ -99,9 +104,9 @@
   <section id="juego" class="pantalla" hidden>
     <button id="salir" class="neon azul">← Menú</button>
     <header>
-      <div class="ficha"><b>TÚ</b><meter id="medidorJugador" min="0" low="34" high="67" optimum="100" aria-label="Tu sobriedad"></meter><small id="textoJugador"></small></div>
+      <div class="ficha"><b>TÚ</b><div id="medidorJugador" class="medidor" role="meter" aria-label="Tu sobriedad" aria-valuemin="0"><s></s><i></i></div><small id="textoJugador"></small></div>
       <div id="recuento"></div>
-      <div class="ficha"><b>Don NaN</b><meter id="medidorNan" min="0" low="34" high="67" optimum="100" aria-label="Sobriedad de Don NaN"></meter><small id="textoNan"></small></div>
+      <div class="ficha"><b>Don NaN</b><div id="medidorNan" class="medidor" role="meter" aria-label="Sobriedad de Don NaN" aria-valuemin="0"><s></s><i></i></div><small id="textoNan"></small></div>
     </header>
 
     <div class="escena">

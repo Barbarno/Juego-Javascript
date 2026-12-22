@@ -38,7 +38,35 @@ header { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-it
 .ficha { background: #0009; border: 2px solid #6b2a80; border-radius: 12px; padding: 6px 12px; }
 .ficha:last-child { text-align: right; }
 .ficha b { font-family: Bungee, Impact, sans-serif; font-weight: 400; }
-meter { display: block; width: 100%; height: 18px; margin: 4px 0; }
+.medidor { position: relative; height: 18px; margin: 4px 0; background: #000b; border: 2px solid #fff3; border-radius: 9px; overflow: hidden; }
+.medidor > * { position: absolute; inset: 0 auto 0 0; border-radius: 8px; }
+/* la estela blanca baja más tarde y deja ver cuánto se ha perdido */
+.medidor s { background: #fff; transition: width .6s .45s; }
+.medidor i { background: var(--tono, #3ee08f); box-shadow: 0 0 10px var(--tono, #3ee08f); transition: width .3s; }
+.medidor[data-estado="regular"] { --tono: #ffc43d; }
+.medidor[data-estado="mal"] { --tono: #ff3d6e; animation: latido .8s infinite; }
+@keyframes latido { 50% { border-color: #ff3d6e; } }
+#burbujas { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+#burbujas span { position: absolute; bottom: -30px; width: var(--s); height: var(--s); border-radius: 50%; border: 2px solid #ff8ac166; animation: subir var(--t) var(--e) linear infinite; }
+@keyframes subir { to { transform: translate(30px, -110vh); opacity: 0; } }
+#efectos { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+#efectos span { position: absolute; }
+.gota { width: 10px; height: 10px; border-radius: 50%; background: var(--color); box-shadow: 0 0 8px var(--color); animation: gota .8s ease-out forwards; }
+@keyframes gota { 70% { opacity: 1; } to { transform: translate(var(--dx), calc(var(--dy) + 60px)) scale(.2); opacity: 0; } }
+.numero { font: 400 3rem Bungee, Impact, sans-serif; translate: -50% -50%; text-shadow: 3px 3px 0 #000; animation: numero 1.3s ease-out forwards; }
+@keyframes numero { 0% { transform: scale(.2); } 20% { transform: scale(1.5); } 40% { transform: scale(1); } to { transform: translateY(-90px); opacity: 0; } }
+.confeti { width: 9px; height: 15px; background: var(--color); animation: confeti 2.6s var(--espera) linear both; }
+@keyframes confeti { to { transform: translateY(105vh) rotate(900deg); } }
+#cartel { position: fixed; inset: 38% 0 auto; text-align: center; font: 400 clamp(2.4rem, 10vw, 5rem) Bungee, Impact, sans-serif; color: #ffd166; text-shadow: 0 0 20px #ff3d94, 5px 5px 0 #6a1b6d; opacity: 0; pointer-events: none; z-index: 4; }
+#cartel.sale { animation: cartel 1.3s ease-out; }
+@keyframes cartel { 0% { opacity: 0; transform: translateX(-60vw) skewX(-20deg); } 20%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(60vw) skewX(20deg); } }
+/* Don NaN vivo: tentáculos, coctelera y pantalla */
+.nan > g:first-of-type { transform-origin: 150px 268px; animation: ondular 2.4s ease-in-out infinite; }
+@keyframes ondular { 50% { transform: scaleX(1.06) rotate(1.5deg); } }
+.nan > g:nth-of-type(3) { animation: agitar 4s ease-in-out infinite; }
+@keyframes agitar { 70%, 90%, 100% { translate: 0 0; } 74%, 82% { translate: 0 -12px; } 78%, 86% { translate: 0 8px; } }
+.c-normal { transform-box: fill-box; transform-origin: center; animation: parpadear 3.8s infinite; }
+@keyframes parpadear { 0%, 92%, 100% { transform: none; } 95% { transform: scaleY(.1); } }
 .ficha small { font-size: .8rem; }
 #bebida { margin: 8px 0 0; font-size: .9rem; }
 .escena.mareado { animation: mareo 3s ease-in-out infinite; }
@@ -101,4 +129,4 @@ body.dano::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-
   #anfitrion { width: 220px; left: 66%; }
   #bocadillo { width: 38%; }
 }
-@media (prefers-reduced-motion: reduce) { .logo, .nan, .escena.mareado { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .logo, .nan, .nan *, .medidor, #cartel, .escena.mareado { animation: none !important; } }

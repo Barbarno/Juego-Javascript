@@ -13,9 +13,10 @@ Abre `index.html` en el navegador. No necesita instalar nada.
 
 | Nivel | Temas |
 |---|---|
-| 1 | Tipos, comparaciones, truthy/falsy |
-| 2 | Operadores lógicos, textos, arrays, bucles |
-| 3 | Funciones, map/filter/reduce, referencias, clausuras |
+| 1 | Variables, constantes, operadores, parseInt (práctica 1) |
+| 2 | if / else, switch, comparación y lógicos |
+| 3 | while, do-while, for y funciones |
+| 4 | Arrays, Math y campos de formulario |
 
 ## Comprobar las preguntas
 
