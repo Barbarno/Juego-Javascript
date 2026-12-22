@@ -8,55 +8,53 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Nula se define una vez y se clona en el menú, el juego y el final -->
-  <template id="nulaArte">
-    <svg class="nula" viewBox="0 0 300 340" role="img" aria-label="Nula, la diosa camarera">
-      <!-- pelo trasero -->
-      <path d="M150 34C62 34 48 118 54 190C58 246 36 282 24 300C62 306 92 290 104 262L196 262C208 290 238 306 276 300C264 282 242 246 246 190C252 118 238 34 150 34Z" fill="#5b2a9d"/>
-      <!-- cola de demonio -->
-      <path d="M222 300q62 2 46-58" fill="none" stroke="#2a1246" stroke-width="7" stroke-linecap="round"/>
-      <path d="M268 222l-15 22 15 5 15-5Z" fill="#2a1246"/>
-      <!-- cuerpo -->
-      <path d="M62 340Q66 244 122 230L178 230Q234 244 238 340Z" fill="#fff4f8"/>
-      <path d="M88 340Q90 262 126 240L150 292L174 240Q210 262 212 340Z" fill="#241038"/>
-      <path d="M150 248l-30-14v30ZM150 248l30-14v30Z" fill="#ff3d94"/>
-      <circle cx="150" cy="248" r="8" fill="#ff8ac1"/>
-      <circle cx="150" cy="305" r="4" fill="#ffd166"/><circle cx="150" cy="324" r="4" fill="#ffd166"/>
-      <rect x="135" y="200" width="30" height="36" fill="#f3c4b4"/>
-      <!-- cuernos -->
-      <path d="M96 78Q58 62 62 22Q84 52 118 58Z" fill="#ff3d94"/>
-      <path d="M204 78Q242 62 238 22Q216 52 182 58Z" fill="#ff3d94"/>
-      <!-- cara -->
-      <path d="M84 122C84 60 216 60 216 122C216 180 178 218 150 218C122 218 84 180 84 122Z" fill="#ffe1d6"/>
-      <ellipse cx="107" cy="171" rx="15" ry="7" fill="#ff7aa8" opacity=".55"/>
-      <ellipse cx="193" cy="171" rx="15" ry="7" fill="#ff7aa8" opacity=".55"/>
-      <g class="cara c-normal">
-        <ellipse cx="119" cy="146" rx="15" ry="19" fill="#fff"/><ellipse cx="181" cy="146" rx="15" ry="19" fill="#fff"/>
-        <ellipse cx="120" cy="149" rx="11" ry="15" fill="#ff2f86"/><ellipse cx="180" cy="149" rx="11" ry="15" fill="#ff2f86"/>
-        <ellipse cx="120" cy="151" rx="5" ry="9" fill="#2a0a33"/><ellipse cx="180" cy="151" rx="5" ry="9" fill="#2a0a33"/>
-        <circle cx="125" cy="141" r="5" fill="#fff"/><circle cx="185" cy="141" r="5" fill="#fff"/>
-        <path d="M101 133q17-15 36-2M199 133q-17-15-36-2" fill="none" stroke="#2a0a33" stroke-width="5" stroke-linecap="round"/>
-        <path d="M134 188q16 14 32 0" fill="none" stroke="#7a1f48" stroke-width="4" stroke-linecap="round"/>
-        <path d="M157 193l4 9 4-11Z" fill="#fff"/>
+  <!-- Don NaN se define una vez y se clona en el menú, el juego y el final -->
+  <template id="nanArte">
+    <svg class="nan" viewBox="0 0 300 340" role="img" aria-label="Don NaN, el camarero con cabeza de monitor">
+      <!-- tentáculos -->
+      <g fill="none" stroke="#1fae8e" stroke-width="18" stroke-linecap="round">
+        <path d="M88 268C30 262 20 224 46 196C60 180 44 158 30 172"/>
+        <path d="M212 268C268 272 290 236 262 208C246 190 250 170 262 160"/>
       </g>
-      <g class="cara c-feliz">
-        <path d="M104 150q15-20 31 0M165 150q15-20 31 0" fill="none" stroke="#2a0a33" stroke-width="6" stroke-linecap="round"/>
-        <path d="M128 182q22 36 44 0Z" fill="#7a1f48"/><path d="M135 182l5 10 5-10Z" fill="#fff"/>
+      <g fill="#9ff3d8"><circle cx="52" cy="248" r="4"/><circle cx="34" cy="224" r="4"/><circle cx="260" cy="256" r="4"/><circle cx="276" cy="232" r="4"/></g>
+      <!-- coctelera -->
+      <g transform="rotate(14 264 140)"><path d="M246 126h38l-6 52h-26Z" fill="#cfd8ea"/><path d="M250 126l5-18h20l5 18Z" fill="#8f9bb5"/><rect x="258" y="96" width="14" height="12" rx="4" fill="#cfd8ea"/></g>
+      <!-- traje -->
+      <path d="M70 340Q76 250 126 234L174 234Q224 250 230 340Z" fill="#241038"/>
+      <path d="M124 236L150 306L176 236Z" fill="#fff4f8"/>
+      <path d="M150 250l-30-14v30ZM150 250l30-14v30Z" fill="#ff3d94"/>
+      <circle cx="150" cy="250" r="8" fill="#ff8ac1"/>
+      <circle cx="150" cy="316" r="4" fill="#ffd166"/>
+      <rect x="128" y="206" width="44" height="30" fill="#8f86a8"/>
+      <path d="M128 216h44M128 226h44" stroke="#5d5478" stroke-width="3"/>
+      <!-- antenas y halo -->
+      <path d="M118 62L80 20M182 62L220 20" stroke="#cfd8ea" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="80" cy="20" r="9" fill="#ff3d94"/><circle cx="220" cy="20" r="9" fill="#ff3d94"/>
+      <ellipse cx="150" cy="30" rx="40" ry="10" fill="none" stroke="#ffd166" stroke-width="6" transform="rotate(-8 150 30)"/>
+      <!-- cabeza: monitor antiguo -->
+      <rect x="62" y="54" width="176" height="156" rx="26" fill="#e8dcc0"/>
+      <rect x="78" y="68" width="144" height="112" rx="20" fill="#08221c" stroke="#8d8064" stroke-width="6"/>
+      <path d="M92 196h50M92 186h0" stroke="#8d8064" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="208" cy="196" r="6" fill="#ff3d94"/>
+      <g class="cara c-normal" fill="none" stroke="#5dffb0" stroke-width="8" stroke-linecap="round">
+        <path d="M108 100l28 12M192 100l-28 12"/>
+        <path d="M120 119v10M180 119v10" stroke-width="14"/>
+        <path d="M108 146l14 12l14-12l14 12l14-12l14 12l14-12" stroke-width="5" stroke-linejoin="round"/>
+      </g>
+      <g class="cara c-feliz" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round">
+        <path d="M105 120q15-22 30 0M165 120q15-22 30 0"/>
+        <path d="M112 140q38 42 76 0Z" fill="#ffd166"/>
       </g>
       <g class="cara c-dolor">
-        <path d="M105 136l27 12-27 12M195 136l-27 12 27 12" fill="none" stroke="#2a0a33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M130 195q10-14 20 0t20 0" fill="none" stroke="#7a1f48" stroke-width="5" stroke-linecap="round"/>
-        <path d="M206 112q12 20 0 24q-12-4 0-24Z" fill="#7fe7ff"/>
+        <rect x="81" y="71" width="138" height="106" rx="16" fill="#4a0b25"/>
+        <path d="M108 98l26 16-26 16M192 98l-26 16 26 16M118 156q11-14 22 0t22 0t22 0" fill="none" stroke="#ff5c8a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M81 86h60M160 142h59M95 170h40" stroke="#7fe7ff" stroke-width="4" opacity=".7"/>
       </g>
       <g class="cara c-ko">
-        <path d="M108 137l22 22M130 137l-22 22M170 137l22 22M192 137l-22 22" stroke="#2a0a33" stroke-width="6" stroke-linecap="round"/>
-        <ellipse cx="150" cy="193" rx="13" ry="10" fill="#7a1f48"/><path d="M152 196q4 20 12 4Z" fill="#ff7aa8"/>
+        <rect x="81" y="71" width="138" height="106" rx="16" fill="#1650c8"/>
+        <text x="150" y="128" text-anchor="middle" font-family="monospace" font-size="44" font-weight="700" fill="#fff">x_x</text>
+        <text x="150" y="160" text-anchor="middle" font-family="monospace" font-size="17" fill="#fff">undefined</text>
       </g>
-      <!-- flequillo -->
-      <path d="M80 148C66 76 110 44 154 46C204 46 236 82 220 150C212 118 196 104 182 92C186 108 186 114 182 122C168 100 152 88 140 74C130 104 108 114 98 120C102 108 100 106 100 104C90 116 84 130 80 148Z" fill="#8b4fe0"/>
-      <path d="M82 120Q66 190 84 234Q92 182 98 150ZM218 120Q234 190 216 234Q208 182 202 150Z" fill="#8b4fe0"/>
-      <path d="M112 66q34-18 74-4" fill="none" stroke="#c79bff" stroke-width="5" stroke-linecap="round"/>
-      <ellipse class="halo" cx="166" cy="22" rx="42" ry="10" fill="none" stroke="#ffd166" stroke-width="6" transform="rotate(8 166 22)"/>
     </svg>
   </template>
 
@@ -64,10 +62,10 @@
 
   <section id="menu" class="pantalla">
     <div class="portada">
-      <div class="retrato" data-nula></div>
+      <div class="retrato" data-nan></div>
       <div>
         <h1 class="logo">RULETA<span>BOOLEANA</span></h1>
-        <p class="lema">Un bar al final del código. Una diosa. Demasiado <code>undefined</code>.</p>
+        <p class="lema">Un bar al final del código. Un camarero con pantalla por cara. Demasiado <code>undefined</code>.</p>
         <nav id="menuPrincipal" class="lista">
           <button class="neon" data-ver="menuNiveles">▶ Jugar</button>
           <button class="neon azul" data-ver="menuAyuda">? Cómo jugar</button>
@@ -83,7 +81,7 @@
             <li>Cada vaso lleva un trozo de <b>JavaScript</b>.</li>
             <li>Si da <b class="real">truthy</b>, está <b class="real">cargado</b>: quita vida.</li>
             <li>Si da <b class="fogueo">falsy</b>, es <b class="fogueo">agua</b>.</li>
-            <li>Sírveselo a Nula o bébetelo. Beber agua te da <b>otro turno</b>.</li>
+            <li>Sírveselo a Don NaN o bébetelo. Beber agua te da <b>otro turno</b>.</li>
           </ol>
           <button class="neon azul" data-ver="menuPrincipal">← Volver</button>
         </div>
@@ -95,12 +93,12 @@
     <header>
       <div class="ficha"><b>TÚ</b><div id="vidaJugador" class="vidas"></div></div>
       <div id="recuento"></div>
-      <div class="ficha"><b>NULA</b><div id="vidaNula" class="vidas"></div></div>
+      <div class="ficha"><b>Don NaN</b><div id="vidaNan" class="vidas"></div></div>
     </header>
 
     <div class="escena">
       <div class="estante"></div>
-      <div id="anfitriona" data-nula></div>
+      <div id="anfitrion" data-nan></div>
       <div id="bocadillo" aria-live="polite"></div>
     </div>
 
@@ -109,7 +107,7 @@
       <div id="comanda"><small>COMANDA DEL VASO</small><pre><code id="codigo"></code></pre></div>
       <p id="explicacion" hidden></p>
       <div class="lista fila" id="acciones">
-        <button id="aNula" class="neon">🫗 Servir a Nula</button>
+        <button id="aNan" class="neon">🫗 Servir a Don NaN</button>
         <button id="aMi" class="neon azul">🥤 Bebérmelo</button>
       </div>
       <div class="lista fila"><button id="seguir" class="neon" hidden>Continuar ▶</button></div>
@@ -118,7 +116,7 @@
   </section>
 
   <section id="fin" class="pantalla" hidden>
-    <div class="retrato" data-nula></div>
+    <div class="retrato" data-nan></div>
     <h2 id="titulo" class="logo"></h2>
     <p id="resumen"></p>
     <div id="repaso"></div>

@@ -1,9 +1,9 @@
 # Ruleta Booleana
 
-Juego educativo para aprender JavaScript: un duelo por turnos contra Nula, la diosa del `undefined`.
+Juego educativo para aprender JavaScript: un duelo por turnos contra Don NaN, un camarero con un monitor por cabeza.
 
 Cada vaso lleva un fragmento de código. Si su resultado es *truthy* está cargado; si es *falsy*, es agua.
-Lee el código y decide si servírselo a Nula o bebértelo (beber agua te da otro turno).
+Lee el código y decide si servírselo a Don NaN o bebértelo (beber agua te da otro turno).
 
 ## Jugar
 
