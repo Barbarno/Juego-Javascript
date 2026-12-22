@@ -1,4 +1,5 @@
 * { box-sizing: border-box; }
+html { background: #12061f; }
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 12px; color: #fdf0ff;
   font: 600 16px/1.45 Nunito, system-ui, sans-serif; overflow-x: hidden;
   background: radial-gradient(ellipse at 50% 0, #4a1459, #12061f 65%); background-attachment: fixed; }
@@ -25,6 +26,7 @@ button:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
   box-shadow: 0 0 10px #ff3d9488, inset 0 0 12px #ff3d9455; transition: transform .12s, background .12s; }
 .neon:hover:enabled { background: #7a1455; transform: translateY(-3px) rotate(-1deg); }
 .neon small { display: block; font: 600 .8rem Nunito, system-ui, sans-serif; color: #dcb8ef; }
+#acciones .neon { min-width: 230px; }
 .azul { border-color: #22c7e8; box-shadow: 0 0 10px #22c7e888, inset 0 0 12px #22c7e855; }
 .azul:hover:enabled { background: #0f4a63; }
 #menuAyuda h3 { margin: 4px 0 -8px; color: #ffd166; }
@@ -96,7 +98,10 @@ header { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-it
   background: repeating-linear-gradient(90deg, #35101f 0 60px, #2d0c1a 60px 120px); box-shadow: 0 -6px 18px #0008; }
 #vasos { display: flex; justify-content: center; align-items: flex-end; gap: 14px; height: 66px; }
 .vaso { position: relative; width: 34px; height: 44px; border: 3px solid #dff; border-top: 0; border-radius: 0 0 10px 10px; transform: perspective(60px) rotateX(-8deg); }
-.vaso::after { content: ""; position: absolute; inset: 10px 2px 2px; border-radius: 0 0 6px 6px; background: var(--liquido, #a45bff); }
+.vaso::after { content: ""; position: absolute; inset: 10px 2px 2px; border-radius: 0 0 6px 6px; background: radial-gradient(circle at 30% 70%, #fff9 0 2px, transparent 3px), radial-gradient(circle at 70% 40%, #fff9 0 1.5px, transparent 2.5px),
+  linear-gradient(115deg, #fff6 0 18%, transparent 19%), var(--liquido, #a45bff); }
+.vaso.actual::after { animation: oleaje 1.6s ease-in-out infinite; }
+@keyframes oleaje { 50% { inset: 7px 2px 2px; } }
 .vaso.actual { transform: scale(1.3); box-shadow: 0 0 18px #ffd166; border-color: #ffd166; }
 .vaso.actual::before { content: "?"; position: absolute; top: -26px; width: 100%; left: 0; color: #ffd166; font-family: Bungee, Impact, sans-serif; }
 .vaso.a-nan { animation: aNan .7s forwards; z-index: 3; }
@@ -106,7 +111,29 @@ header { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-it
 #comanda { background: #fff6e8; color: #2a0a33; border-radius: 6px; padding: 8px 14px; margin: 10px auto 0; max-width: 520px; transform: rotate(-.6deg); box-shadow: 0 6px 0 #0006; }
 #comanda small { font-weight: 800; letter-spacing: 2px; color: #a0527a; }
 pre { margin: 4px 0; white-space: pre-wrap; text-align: left; font: 700 1.1rem/1.45 "JetBrains Mono", monospace; }
-#explicacion { background: #000a; border-left: 5px solid #ffd166; border-radius: 8px; padding: 8px 12px; text-align: left; margin: 12px 0 0; }
+#explicacion { background: #000b; border: 2px solid #ffd166; border-radius: 12px; padding: 10px 14px; margin: 12px auto 0; max-width: 520px; animation: entrar .3s; }
+#explicacion b { display: block; font-size: 1.1rem; }
+#explicacion.bien { border-color: #3ee08f; box-shadow: 0 0 16px #3ee08f88; }
+#explicacion.mal { border-color: #ff3d6e; box-shadow: 0 0 16px #ff3d6e88; }
+.comentario { color: #8a6f8f; font-style: italic; }
+.texto { color: #0a7a52; }
+.clave { color: #8b2fd0; }
+.valor { color: #c2410c; }
+.decide { background: #ffe27a; border-radius: 4px; padding: 0 6px; box-shadow: 0 0 0 2px #f0a800; }
+.decide::after { content: " 👈"; }
+#chuleta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 0; font-size: .82rem; }
+#chuleta div { border-radius: 8px; padding: 5px 10px; background: #0008; border: 1px solid; }
+#chuleta .agua { border-color: #22c7e8; } #chuleta .carga { border-color: #ff3d94; }
+#chuleta code { background: #fff2; border-radius: 3px; padding: 0 4px; margin: 0 1px; }
+#trucos { margin: 14px 0 -8px; font-size: .78rem; color: #dcb8ef; }
+/* lámparas colgantes con su cono de luz */
+.lampara { position: absolute; top: 0; width: 140px; height: 100%; pointer-events: none;
+  background: linear-gradient(#ffd16655, transparent 85%); clip-path: polygon(42% 14%, 58% 14%, 100% 100%, 0 100%); animation: balanceo 5s ease-in-out infinite; transform-origin: top; }
+.lampara.izq { left: 8%; } .lampara.der { right: 8%; animation-delay: -2.5s; }
+@keyframes balanceo { 50% { transform: rotate(3deg); } }
+.rotulo { position: absolute; right: 14px; top: 14px; font: 400 1.5rem Bungee, Impact, sans-serif; border: 3px solid #9ff3ff; border-radius: 10px; padding: 2px 12px; transform: rotate(4deg);
+  color: #fff; text-shadow: 0 0 10px #22c7e8; box-shadow: 0 0 14px #22c7e8, inset 0 0 10px #22c7e8; animation: parpadeo 4s infinite; }
+.rotulo span { color: #ff8ac1; text-shadow: 0 0 10px #ff3d94; }
 #objetos { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .objeto { width: 116px; background: #1a0728; border: 2px solid #8b4fe0; border-radius: 12px; padding: 6px; font-size: .75rem; line-height: 1.25; }
 .objeto i { display: block; font-size: 1.6rem; font-style: normal; }
@@ -128,5 +155,6 @@ body.dano::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-
   .retrato .nan { max-width: 190px; }
   #anfitrion { width: 220px; left: 66%; }
   #bocadillo { width: 38%; }
+  .rotulo { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .logo, .nan, .nan *, .medidor, #cartel, .escena.mareado { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .lampara, .rotulo, .vaso::after, .logo, .nan, .nan *, .medidor, #cartel, .escena.mareado { animation: none !important; } }

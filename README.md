@@ -1,4 +1,4 @@
-# Ruleta Booleana
+# El Bar de Don NaN
 
 Juego educativo para aprender JavaScript: un duelo por turnos contra Don NaN, un camarero con un monitor por cabeza.
 

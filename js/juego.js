@@ -121,6 +121,31 @@ function reanimar(elemento, clase) {
 const $ = id => document.getElementById(id);
 let partida;
 
+// Colorea el código y marca la última línea, que es la que decide.
+const PIEZAS = /(\/\/.*)|("[^"]*")|\b(let|const|function|return|if|else|for|while|do|switch|case|break|new)\b|\b(true|false|null|undefined|\d+(?:\.\d+)?)\b/g;
+const CLASES = ['comentario', 'texto', 'clave', 'valor'];
+
+function colorear(linea) {
+  const trozos = [];
+  let fin = 0;
+  for (const pieza of linea.matchAll(PIEZAS)) {
+    const span = document.createElement('span');
+    span.className = CLASES[pieza.slice(1).findIndex(Boolean)];
+    span.textContent = pieza[0];
+    trozos.push(linea.slice(fin, pieza.index), span);
+    fin = pieza.index + pieza[0].length;
+  }
+  return [...trozos, linea.slice(fin)];
+}
+
+function pintarCodigo(codigo) {
+  const lineas = codigo.split('\n');
+  const decide = document.createElement('span');
+  decide.className = 'decide';
+  decide.append(...colorear(lineas.pop()));
+  $('codigo').replaceChildren(...lineas.flatMap(l => [...colorear(l), '\n']), decide);
+}
+
 const barajar = lista => {
   const copia = [...lista];
   for (let i = copia.length - 1; i > 0; i--) {
@@ -213,7 +238,7 @@ function pintar() {
   $('bebida').innerHTML = `${icono} <b>${nombre}</b> · cargado <b class="real">−${quita * p.dano}</b> · agua <b class="fogueo">+${cura}</b>`;
   pintarSobriedad();
   // El recuento es el de la recarga: llevar la cuenta es parte del juego.
-  $('recuento').textContent = `Ronda: cargados ${p.reales} · agua ${p.fogueos}`;
+  $('recuento').innerHTML = `En esta ronda<br><b class="real">💥 ${p.reales}</b> · <b class="fogueo">💧 ${p.fogueos}</b>`; // solo números
 
   $('objetos').replaceChildren(...p.objetos.map((clave, i) => {
     const boton = document.createElement('button');
@@ -230,7 +255,7 @@ function nuevoTurno(aviso) {
   const p = partida;
   $('explicacion').hidden = true;
   $('seguir').hidden = true;
-  $('codigo').textContent = p.cargador[0].codigo;
+  pintarCodigo(p.cargador[0].codigo);
   const miTurno = p.turno === 'jugador';
   $('acciones').hidden = !miTurno;
   decir(miTurno ? `${aviso} ¿Truthy o falsy?` : `${aviso} Mmm, déjame leer...`);
@@ -329,7 +354,11 @@ function impactar(quien, rival, objetivo, bala) {
     aviso = 'break: Don NaN pierde su turno.';
   }
 
-  $('explicacion').textContent = `${bala.real ? 'Truthy' : 'Falsy'}: ${bala.explicacion}`;
+  const bien = (objetivo === rival) === bala.real;
+  const veredicto = document.createElement('b');
+  veredicto.textContent = `${quien === 'nan' ? '🤖 Jugada de Don NaN' : bien ? '✅ ¡Bien pensado!' : '❌ Esta vez no...'} Era ${bala.real ? 'CARGADO 💥 (truthy)' : 'AGUA 💧 (falsy)'}`;
+  $('explicacion').className = quien === 'nan' ? '' : bien ? 'bien' : 'mal';
+  $('explicacion').replaceChildren(veredicto, bala.explicacion);
   $('explicacion').hidden = false;
   $('seguir').hidden = false;
   $('seguir').onclick = () => {
